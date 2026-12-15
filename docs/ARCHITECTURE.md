@@ -1,0 +1,66 @@
+# Architecture
+
+StoryReel 3D is a single Next.js app that runs on the creator's own computer.
+One person uses it, so there is no auth, no database server and no queue:
+the API routes call external services directly and keep everything on disk.
+Rendering 3D video is CPU heavy, and running it locally keeps it free.
+
+```mermaid
+flowchart LR
+  UI[Studio UI<br/>Next.js page] -->|POST /api/stories| S1[1. Script<br/>Claude API]
+  S1 --> JSON[(data/stories/&lt;id&gt;/story.json)]
+  JSON --> S2[2. Voice<br/>ElevenLabs or Kokoro]
+  S2 --> AUDIO[(voice/*.mp3 + timings.json)]
+  JSON --> S3[3. Animation<br/>Remotion + Three.js]
+  AUDIO --> S3
+  S3 --> MP4[(renders/episode-N.mp4)]
+  MP4 --> S4[4. Scheduling<br/>Metricool]
+```
+
+## The story JSON is the contract
+
+`src/lib/story/schema.ts` defines it with Zod. Claude fills it through
+structured outputs, so the response always parses. Anything the renderer has
+to turn into an asset (hair style, outfit, location kind, shot, emotion,
+action) is a closed enum, so the model cannot ask for something that cannot
+be drawn. Free text is used only for names, dialogue and casting notes.
+
+Claude writes scenes; episodes are cut afterwards in code
+(`src/lib/story/episodes.ts`), only at scene boundaries, targeting 3 to 5
+minutes each, from an estimate of 150 spoken words per minute. When voicing
+runs, real clip lengths replace the estimate.
+
+`findStoryProblems` checks the references the schema cannot express
+(speakers, locations, cast members, unique ids). If Claude's first draft
+breaks one, it gets one repair round with the list of problems.
+
+## API
+
+| Method | Path | Does |
+| --- | --- | --- |
+| GET | `/api/stories` | List saved stories (summaries) |
+| POST | `/api/stories` | `{ prompt, format: "reel" \| "series", targetMinutes? }` → writes and saves a story (201) |
+| GET | `/api/stories/:id` | Full story |
+| PUT | `/api/stories/:id` | Partial update of the written fields; episodes are re-cut |
+| DELETE | `/api/stories/:id` | Delete the story folder |
+
+Errors are `{ error: string }` with 400 (bad input), 404, 422 (Claude
+declined or broke the format), 429 (rate limited), 500 (missing API key),
+502 (other Claude API errors).
+
+## Storage
+
+`data/stories/<id>/story.json`, written atomically (temp file + rename).
+Story ids are validated against `^[a-z0-9-]{8,64}$` before touching the
+disk, so a request cannot reach outside the data folder. Later steps add
+`voice/` and `renders/` next to it.
+
+## Costs (December 2026 prices)
+
+- Script: Claude Opus 5.5 at $4 / $20 per million tokens. A reel is a few
+  thousand output tokens (a few cents); a 20 minute series is roughly $0.50.
+  Set `STORY_MODEL=claude-sonnet-5-5` to halve that.
+- Voice: ElevenLabs Flash about $0.04 per 1,000 characters, so roughly
+  $0.10 to $0.15 per 3 minute episode. Kokoro runs locally for free.
+- Animation: Remotion is free for individuals and companies of up to 3 people.
+- Scheduling: Metricool free plan, 20 posts per month, no API.
