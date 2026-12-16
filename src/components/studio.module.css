@@ -271,10 +271,6 @@
   margin-top: 4px;
 }
 
-.figure {
-  flex: none;
-  display: block;
-}
 
 /* Episode strip: each scene is a 9:16 phone frame */
 .strip {
@@ -319,15 +315,62 @@
   text-transform: capitalize;
 }
 
-.frameCast {
+.thumb {
   position: absolute;
-  top: 22%;
-  left: 0;
-  right: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.frameMeta,
+.subtitle,
+.frameFoot,
+.phone {
+  z-index: 1;
+}
+
+.frameMeta {
+  position: relative;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.8);
+}
+
+/* Text-message shot: a phone screen with the line as a chat bubble */
+.phone {
+  position: absolute;
+  top: 12%;
+  left: 18%;
+  right: 18%;
+  bottom: 30%;
+  background: #f4f1f6;
+  border-radius: 14px;
+  border: 3px solid #14121f;
+  padding: 26px 8px 8px;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
   justify-content: center;
-  gap: 2px;
+}
+
+.bubble {
+  align-self: flex-end;
+  background: #c76f97;
+  color: #fff;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.portrait {
+  position: relative;
+  flex: none;
+  width: 92px;
+  height: 120px;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+  background: var(--wall-high);
 }
 
 /* The subtitle card, set the way it appears in the finished video */

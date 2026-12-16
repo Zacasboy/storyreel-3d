@@ -13,10 +13,14 @@
 - [ ] Local Kokoro option for zero cost
 
 ## Step 3: Animation
-- [ ] Procedural cartoon character in Three.js built from the character JSON
-- [ ] Face rig: eyes, brows, mouth shapes driven by emotion and audio
-- [ ] 4 to 5 base sets (living room, kitchen, bedroom, street, studio) with time-of-day lighting
-- [ ] Shots: close-up, medium, two-shot, over-shoulder, phone screen
+- [x] Procedural cartoon character in Three.js built from the character JSON (outlined, toon-shaded) — `src/render/`
+- [x] Painted face with expressions per emotion (lids, brows, mouth, tears, blush); mouth opening ready for lip sync
+- [x] Basic poses per action (shrug, wave, point, arms crossed, hug, look away)
+- [x] Living-room style set with time-of-day lighting; palettes for the other location kinds
+- [x] Shots: close-up, medium, two-shot (render lab at `/lab?scene=s1`, 3D previews in the studio)
+- [ ] Dedicated props per location kind (kitchen counter, bed, studio desk, street houses)
+- [ ] Phone-screen shot rendered in 3D, over-shoulder shot
+- [ ] Idle motion (breathing, blinks), walk in/out
 - [ ] Remotion composition: 1080x1920, burned-in subtitles, render to MP4 per episode
 
 ## Step 4: Scheduling

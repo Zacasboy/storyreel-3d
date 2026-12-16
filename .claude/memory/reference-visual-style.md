@@ -11,3 +11,5 @@ Reference: a screenshot of a grid of vertical story reels (in the project files,
 - Big bold white subtitles with a dark outline, centred in the lower third.
 - Text-message shots shown as a phone screen.
 - Emotional family and relationship drama, English dialogue.
+- Second reference (close-up, "You're an angel,"): thick near-black outlines on every body part, big round head with small ears, almond eyes with heavy half-closed upper lids, thick dark brows, hooked line nose, small mouth, orange-red blush on the lower face; tube arms with round hands; henley shirt with 3 buttons; set with dark doorway, lavender door frame, wooden floor planks, blue cabinet.
+- Owner confirmed (2026-12-15) that the design must look like these references. The renderer in `src/render/` implements this look; keep new characters and sets consistent with it.

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { EMOTIONS, type Scene, type Story } from "@/lib/story/schema";
 import { estimateSceneSeconds, formatDuration } from "@/lib/story/episodes";
-import { CharacterFigure } from "./CharacterFigure";
+import { portraitScene, SceneThumb } from "./SceneThumb";
 import styles from "./studio.module.css";
 
 const SKY: Record<string, string> = {
@@ -21,7 +21,6 @@ interface Props {
 
 export function StoryView({ story, onSave, onDelete }: Props) {
   const [editing, setEditing] = useState<Scene | null>(null);
-  const characters = new Map(story.characters.map((c) => [c.id, c]));
   const locations = new Map(story.locations.map((l) => [l.id, l]));
   const scenes = new Map(story.scenes.map((s) => [s.id, s]));
 
@@ -56,7 +55,9 @@ export function StoryView({ story, onSave, onDelete }: Props) {
         <ul className={styles.cast}>
           {story.characters.map((c) => (
             <li key={c.id} className={styles.castMember}>
-              <CharacterFigure character={c} />
+              <div className={styles.portrait}>
+                <SceneThumb story={story} scene={portraitScene(story, c.id)} className={styles.thumb} />
+              </div>
               <div>
                 <strong>{c.name}</strong>
                 <p>{c.role}</p>
@@ -90,12 +91,12 @@ export function StoryView({ story, onSave, onDelete }: Props) {
                     <span className={styles.frameMeta}>
                       {location?.name} · {scene.shot.replace("_", " ")}
                     </span>
-                    <span className={styles.frameCast}>
-                      {scene.characters_present.slice(0, 2).map((cid) => {
-                        const c = characters.get(cid);
-                        return c ? <CharacterFigure key={cid} character={c} size={78} /> : null;
-                      })}
-                    </span>
+                    <SceneThumb story={story} scene={scene} className={styles.thumb} />
+                    {scene.shot === "phone_screen" && firstLine && (
+                      <span className={styles.phone}>
+                        <span className={styles.bubble}>{firstLine.text}</span>
+                      </span>
+                    )}
                     {firstLine && <span className={styles.subtitle}>{firstLine.text}</span>}
                     <span className={styles.frameFoot}>
                       {scene.lines.length} {scene.lines.length === 1 ? "line" : "lines"} · {formatDuration(estimateSceneSeconds(scene))}
