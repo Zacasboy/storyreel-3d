@@ -43,6 +43,9 @@ breaks one, it gets one repair round with the list of problems.
 | GET | `/api/stories/:id` | Full story |
 | PUT | `/api/stories/:id` | Partial update of the written fields; episodes are re-cut |
 | DELETE | `/api/stories/:id` | Delete the story folder |
+| GET | `/api/stories/:id/voice` | Voice manifest (clips, durations, mouth envelopes) or null |
+| POST | `/api/stories/:id/voice` | Voice every line with Kokoro; reuses unchanged clips; saves the cast and re-cuts episodes |
+| GET | `/api/stories/:id/voice/:file` | One WAV clip |
 
 Errors are `{ error: string }` with 400 (bad input), 404, 422 (Claude
 declined or broke the format), 429 (rate limited), 500 (missing API key),
@@ -60,7 +63,9 @@ disk, so a request cannot reach outside the data folder. Later steps add
 - Script: Claude Opus 5.5 at $4 / $20 per million tokens. A reel is a few
   thousand output tokens (a few cents); a 20 minute series is roughly $0.50.
   Set `STORY_MODEL=claude-sonnet-5-5` to halve that.
-- Voice: ElevenLabs Flash about $0.04 per 1,000 characters, so roughly
-  $0.10 to $0.15 per 3 minute episode. Kokoro runs locally for free.
+- Voice: Kokoro-82M (Apache 2.0) runs locally on the CPU through kokoro-js,
+  free and allowed for commercial use. The ~90 MB model downloads from
+  Hugging Face on first use. ElevenLabs' free plan forbids commercial use,
+  so it is not used.
 - Animation: Remotion is free for individuals and companies of up to 3 people.
 - Scheduling: Metricool free plan, 20 posts per month, no API.

@@ -6,9 +6,11 @@ type: project
 
 Agreed plan (2026-12-15), built in this order:
 1. Script: Claude API writes the story as structured JSON (cast, sets, scenes, subtitle lines). Long stories are cut in code into 3 to 5 minute episodes at scene boundaries. DONE in v0.1.
-2. Voice: ElevenLabs Flash/Turbo (about $0.04 per 1K characters), one English voice per character; word timestamps drive subtitles and mouth movement. Free fallback: Kokoro running locally.
+2. Voice: Kokoro-82M locally via kokoro-js (free, Apache 2.0), one voice per character; per-line clip lengths drive subtitles and a loudness envelope drives the mouth. Built 2026-12-16. ElevenLabs dropped: its free plan forbids commercial use.
 3. Animation: code-generated video with Three.js + Remotion (free for individuals and companies up to 3 people). Procedural cartoon characters from the JSON, 4 to 5 base sets, 1080x1920 MP4 with burned-in subtitles. Original look, inspired by the reference, not a copy.
 4. Scheduling: Metricool.
+
+On 2026-12-16 the owner compared this with a zero-budget plan (Blender/Grease Pencil/OpenToonz + Python) and chose to keep the Three.js engine. Adopted from that plan: Kokoro, short cuts (30-60 s, 60-90 s) plus thumbnail per master, native platform scheduling, royalty-free music/SFX, quality checks before publishing. Not adopted: ComfyUI, Runway/Pika, DaVinci, a Python rewrite.
 
 **Why:** Owner asked for the most efficient and cheapest option. AI video generators charge per second; code-rendered 3D costs cents per episode.
 

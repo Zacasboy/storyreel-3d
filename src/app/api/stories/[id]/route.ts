@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { findStoryProblems, splitIntoEpisodes } from "@/lib/story/episodes";
-import { GeneratedStorySchema } from "@/lib/story/schema";
+import { findStoryProblems } from "@/lib/story/episodes";
+import { GeneratedStorySchema, VoiceSettingSchema } from "@/lib/story/schema";
+import { episodesWithVoice } from "@/lib/voice/store";
 import { deleteStory, getStory, saveStory } from "@/lib/story/store";
 
 export async function GET(_request: Request, ctx: RouteContext<"/api/stories/[id]">) {
@@ -11,7 +12,9 @@ export async function GET(_request: Request, ctx: RouteContext<"/api/stories/[id
 }
 
 /** Saves edits to the script. Episodes are re-cut from the edited scenes. */
-const UpdateStoryBody = GeneratedStorySchema.partial().strict();
+const UpdateStoryBody = GeneratedStorySchema.extend({ voice_cast: z.record(z.string(), VoiceSettingSchema) })
+  .partial()
+  .strict();
 
 export async function PUT(request: Request, ctx: RouteContext<"/api/stories/[id]">) {
   const { id } = await ctx.params;
@@ -29,7 +32,7 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/stories/[id]
 
   const saved = await saveStory({
     ...merged,
-    episodes: splitIntoEpisodes(merged.scenes, merged.format),
+    episodes: await episodesWithVoice(merged),
     updated_at: new Date().toISOString(),
   });
   return Response.json({ story: saved });

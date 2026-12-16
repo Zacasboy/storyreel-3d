@@ -118,6 +118,11 @@ export const EpisodeSchema = z.object({
 
 export const StoryFormatSchema = z.enum(["reel", "series"]);
 
+export const VoiceSettingSchema = z.object({
+  voice: z.string(),
+  speed: z.number().min(0.5).max(2),
+});
+
 export const StorySchema = GeneratedStorySchema.extend({
   id: z.string(),
   prompt: z.string(),
@@ -125,6 +130,8 @@ export const StorySchema = GeneratedStorySchema.extend({
   created_at: z.string(),
   updated_at: z.string(),
   episodes: z.array(EpisodeSchema),
+  /** TTS voice per character id (plus "narrator"). Filled in by the voice step. */
+  voice_cast: z.record(z.string(), VoiceSettingSchema).optional(),
 });
 
 export type Character = z.infer<typeof CharacterSchema>;

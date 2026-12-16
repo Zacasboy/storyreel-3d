@@ -6,11 +6,13 @@
 - [x] Studio UI: write, browse, edit lines, delete
 - [x] Unit tests for episode cutting and reference checks
 
-## Step 2: Voice
-- [ ] Map each character's voice note to a TTS voice (ElevenLabs voice library search, or a fixed shortlist)
-- [ ] Generate one clip per line with word timestamps; store in `voice/`
-- [ ] Replace estimated durations with real ones and re-cut episodes
-- [ ] Local Kokoro option for zero cost
+## Step 2: Voice (Kokoro, free and local)
+- [x] Automatic voice casting per character (gender, accent, age, casting note), editable in the studio
+- [x] One WAV per line in `voice/`, with a manifest of real durations and a 30 fps loudness envelope for the mouth
+- [x] Unchanged lines are reused, so editing one line re-voices only that line
+- [x] Episodes re-cut with real durations
+- [x] Play a scene or a single line in the studio
+- [ ] First real run on the owner's Mac (the cloud session cannot reach Hugging Face to download the model)
 
 ## Step 3: Animation
 - [x] Procedural cartoon character in Three.js built from the character JSON (outlined, toon-shaded) — `src/render/`

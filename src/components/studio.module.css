@@ -257,6 +257,8 @@
 }
 
 .castMember > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding-bottom: 14px;
   font-size: var(--step--1);
 }
@@ -491,4 +493,45 @@
   .storyHeader {
     flex-direction: column;
   }
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.voicePick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.voicePick select {
+  background: var(--ink);
+  border: 1px solid var(--wall-high);
+  border-radius: 8px;
+  padding: 4px 8px;
+  max-width: 170px;
+}
+
+.frameSlot {
+  position: relative;
+}
+
+.play {
+  position: absolute;
+  top: 34px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--sunset);
+  color: var(--ink);
+  font-size: 0.9rem;
+  cursor: pointer;
 }

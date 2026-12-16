@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { EMOTIONS, type Scene, type Story } from "@/lib/story/schema";
 import { estimateSceneSeconds, formatDuration } from "@/lib/story/episodes";
+import type { VoiceManifest } from "@/lib/voice/synthesize";
+import { KOKORO_VOICES } from "@/lib/voice/voices";
 import { portraitScene, SceneThumb } from "./SceneThumb";
 import styles from "./studio.module.css";
 
@@ -15,11 +17,28 @@ const SKY: Record<string, string> = {
 
 interface Props {
   story: Story;
+  manifest: VoiceManifest | null;
+  voicing: boolean;
+  onGenerateVoices: () => void;
   onSave: (changes: Partial<Story>) => Promise<boolean>;
   onDelete: () => Promise<void>;
 }
 
-export function StoryView({ story, onSave, onDelete }: Props) {
+export function StoryView({ story, manifest, voicing, onGenerateVoices, onSave, onDelete }: Props) {
+  const clipFor = (sceneId: string, index: number, text: string) => {
+    const clip = manifest?.lines.find((l) => l.scene_id === sceneId && l.line_index === index && l.text === text);
+    return clip ? `/api/stories/${story.id}/voice/${clip.file}` : null;
+  };
+  const totalLines = story.scenes.reduce((n, s) => n + s.lines.length, 0);
+  const voicedLines = story.scenes.reduce(
+    (n, s) => n + s.lines.filter((l, i) => clipFor(s.id, i, l.text)).length,
+    0,
+  );
+  const playScene = (scene: Scene) => {
+    const urls = scene.lines.map((l, i) => clipFor(scene.id, i, l.text)).filter((u): u is string => Boolean(u));
+    playSequence(urls);
+  };
+
   const [editing, setEditing] = useState<Scene | null>(null);
   const locations = new Map(story.locations.map((l) => [l.id, l]));
   const scenes = new Map(story.scenes.map((s) => [s.id, s]));
@@ -36,6 +55,10 @@ export function StoryView({ story, onSave, onDelete }: Props) {
           <h2 className={styles.storyTitle}>{story.title}</h2>
           <p className={styles.logline}>{story.logline}</p>
         </div>
+        <div className={styles.headerActions}>
+        <button className={styles.primary} onClick={onGenerateVoices} disabled={voicing}>
+          {voicing ? "Recording voices…" : voicedLines === 0 ? "Record voices" : voicedLines < totalLines ? `Record ${totalLines - voicedLines} new lines` : "Voices ready"}
+        </button>
         <button
           className={styles.quiet}
           onClick={() => {
@@ -46,6 +69,7 @@ export function StoryView({ story, onSave, onDelete }: Props) {
         >
           Delete story
         </button>
+        </div>
       </header>
 
       <section aria-labelledby="cast-title">
@@ -61,7 +85,30 @@ export function StoryView({ story, onSave, onDelete }: Props) {
               <div>
                 <strong>{c.name}</strong>
                 <p>{c.role}</p>
-                <p className={styles.voiceNote}>Voice: {c.voice}</p>
+                <p className={styles.voiceNote}>Casting note: {c.voice}</p>
+                <label className={styles.voicePick}>
+                  Voice
+                  <select
+                    value={story.voice_cast?.[c.id]?.voice ?? ""}
+                    onChange={(e) =>
+                      void onSave({
+                        voice_cast: {
+                          ...story.voice_cast,
+                          [c.id]: { voice: e.target.value, speed: story.voice_cast?.[c.id]?.speed ?? 1 },
+                        },
+                      })
+                    }
+                  >
+                    <option value="" disabled>
+                      Chosen when you record
+                    </option>
+                    {KOKORO_VOICES.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
               </div>
             </li>
           ))}
@@ -81,7 +128,7 @@ export function StoryView({ story, onSave, onDelete }: Props) {
               const location = locations.get(scene.location_id);
               const firstLine = scene.lines[0];
               return (
-                <li key={id}>
+                <li key={id} className={styles.frameSlot}>
                   <button
                     className={styles.frame}
                     style={{ background: SKY[location?.time_of_day ?? "day"] }}
@@ -102,6 +149,11 @@ export function StoryView({ story, onSave, onDelete }: Props) {
                       {scene.lines.length} {scene.lines.length === 1 ? "line" : "lines"} · {formatDuration(estimateSceneSeconds(scene))}
                     </span>
                   </button>
+                  {scene.lines.some((l, i) => clipFor(scene.id, i, l.text)) && (
+                    <button className={styles.play} onClick={() => playScene(scene)} aria-label={`Play scene ${scene.id}`}>
+                      ▶
+                    </button>
+                  )}
                 </li>
               );
             })}
@@ -122,6 +174,7 @@ export function StoryView({ story, onSave, onDelete }: Props) {
           key={editing.id}
           scene={editing}
           speakers={[...story.characters.map((c) => ({ id: c.id, name: c.name })), { id: "narrator", name: "Narrator" }]}
+          clipFor={(i, text) => clipFor(editing.id, i, text)}
           onCancel={() => setEditing(null)}
           onSave={saveScene}
         />
@@ -132,12 +185,13 @@ export function StoryView({ story, onSave, onDelete }: Props) {
 
 interface EditorProps {
   scene: Scene;
+  clipFor: (index: number, text: string) => string | null;
   speakers: { id: string; name: string }[];
   onCancel: () => void;
   onSave: (scene: Scene) => Promise<void>;
 }
 
-function SceneEditor({ scene, speakers, onCancel, onSave }: EditorProps) {
+function SceneEditor({ scene, speakers, clipFor, onCancel, onSave }: EditorProps) {
   const [draft, setDraft] = useState<Scene>(structuredClone(scene));
   const [saving, setSaving] = useState(false);
 
@@ -189,6 +243,11 @@ function SceneEditor({ scene, speakers, onCancel, onSave }: EditorProps) {
                     </option>
                   ))}
                 </select>
+                {clipFor(i, line.text) && (
+                  <button type="button" className={styles.quiet} onClick={() => playSequence([clipFor(i, line.text)!])}>
+                    Play
+                  </button>
+                )}
               </div>
               <textarea
                 aria-label={`Line ${i + 1}`}
@@ -226,4 +285,20 @@ function SceneEditor({ scene, speakers, onCancel, onSave }: EditorProps) {
       </form>
     </div>
   );
+}
+
+let current: HTMLAudioElement | null = null;
+
+/** Plays clips one after another, with the same short gap used in the video. */
+function playSequence(urls: string[]) {
+  current?.pause();
+  let index = 0;
+  const next = () => {
+    if (index >= urls.length) return;
+    const audio = new Audio(urls[index++]);
+    current = audio;
+    audio.onended = () => setTimeout(next, 250);
+    void audio.play();
+  };
+  next();
 }

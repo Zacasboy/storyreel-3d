@@ -34,8 +34,14 @@ export function estimateTotalSeconds(scenes: Scene[]): number {
  * total / n, never past 5 minutes. A scene longer than 5 minutes on its own
  * gets its own episode.
  */
-export function splitIntoEpisodes(scenes: Scene[], format: StoryFormat): Episode[] {
-  const total = estimateTotalSeconds(scenes);
+export function splitIntoEpisodes(
+  scenes: Scene[],
+  format: StoryFormat,
+  /** Real durations from the voice step; scenes missing here use the estimate. */
+  measured?: Map<string, number>,
+): Episode[] {
+  const secondsOf = (scene: Scene) => measured?.get(scene.id) ?? estimateSceneSeconds(scene);
+  const total = scenes.reduce((sum, s) => sum + secondsOf(s), 0);
 
   if (format === "reel" || total <= EPISODE_MAX_SECONDS) {
     return [
@@ -68,7 +74,7 @@ export function splitIntoEpisodes(scenes: Scene[], format: StoryFormat): Episode
   };
 
   for (const scene of scenes) {
-    const seconds = estimateSceneSeconds(scene);
+    const seconds = secondsOf(scene);
     const wouldOverflow = currentSeconds + seconds > EPISODE_MAX_SECONDS;
     // Close the episode once it reaches its share, as long as it is already
     // a real episode (3 min+), or when adding this scene would pass 5 min.

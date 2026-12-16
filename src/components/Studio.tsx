@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Story, StoryFormat } from "@/lib/story/schema";
 import type { StorySummary } from "@/lib/story/store";
+import type { VoiceManifest } from "@/lib/voice/synthesize";
 import { StoryView } from "./StoryView";
 import styles from "./studio.module.css";
 
@@ -22,6 +23,8 @@ export function Studio() {
   const [minutes, setMinutes] = useState(12);
   const [writing, setWriting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [manifest, setManifest] = useState<VoiceManifest | null>(null);
+  const [voicing, setVoicing] = useState(false);
 
   const refreshList = useCallback(async () => {
     const response = await fetch("/api/stories");
@@ -46,6 +49,7 @@ export function Studio() {
       });
       if (!response.ok) throw new Error(await readError(response));
       setStory((await response.json()).story);
+      setManifest(null);
       setPrompt("");
       await refreshList();
     } catch (e) {
@@ -60,15 +64,34 @@ export function Studio() {
     const response = await fetch(`/api/stories/${id}`);
     if (!response.ok) return setError(await readError(response));
     setStory((await response.json()).story);
+    const voice = await fetch(`/api/stories/${id}/voice`);
+    setManifest(voice.ok ? (await voice.json()).manifest : null);
+  }
+
+  async function generateVoices() {
+    if (!story) return;
+    setVoicing(true);
+    setError(null);
+    try {
+      const response = await fetch(`/api/stories/${story.id}/voice`, { method: "POST" });
+      if (!response.ok) throw new Error(await readError(response));
+      const body = await response.json();
+      setStory(body.story);
+      setManifest(body.manifest);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setVoicing(false);
+    }
   }
 
   async function saveStory(changes: Partial<Story>): Promise<boolean> {
     if (!story) return false;
-    const { title, logline, caption, hashtags, characters, locations, scenes } = { ...story, ...changes };
+    const { title, logline, caption, hashtags, characters, locations, scenes, voice_cast } = { ...story, ...changes };
     const response = await fetch(`/api/stories/${story.id}`, {
       method: "PUT",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ title, logline, caption, hashtags, characters, locations, scenes }),
+      body: JSON.stringify({ title, logline, caption, hashtags, characters, locations, scenes, voice_cast }),
     });
     if (!response.ok) {
       setError(await readError(response));
@@ -85,6 +108,7 @@ export function Studio() {
     const response = await fetch(`/api/stories/${story.id}`, { method: "DELETE" });
     if (!response.ok) return setError(await readError(response));
     setStory(null);
+    setManifest(null);
     await refreshList();
   }
 
@@ -185,7 +209,14 @@ export function Studio() {
           </p>
         )}
         {story ? (
-          <StoryView story={story} onSave={saveStory} onDelete={removeStory} />
+          <StoryView
+            story={story}
+            manifest={manifest}
+            voicing={voicing}
+            onGenerateVoices={generateVoices}
+            onSave={saveStory}
+            onDelete={removeStory}
+          />
         ) : (
           <section className={styles.empty}>
             <h2>Start with one sentence.</h2>
