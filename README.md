@@ -1,10 +1,55 @@
 # StoryReel 3D
 
 Turn a one-line story idea into 3D animated vertical reels for social media:
-**script → voice → animation → scheduling**.
+**script → voice → animation → publishing**, running entirely on a laptop at zero
+cost per video.
 
-Step 1 (script) works today. See [docs/ROADMAP.md](docs/ROADMAP.md) for the
-rest and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it fits together.
+An LLM application built around **structured outputs**: Claude writes the story
+as JSON that always matches a Zod schema, a validator catches what the schema
+cannot express, and code (not the model) handles timing, voices and rendering.
+
+```mermaid
+flowchart LR
+  P[Story idea] --> S1[1. Script<br/>Claude API + Zod]
+  S1 --> J[(story.json)]
+  J --> S2[2. Voice<br/>Kokoro TTS, local]
+  S2 --> A[(WAV clips + timings)]
+  J --> S3[3. Animation<br/>Three.js + Remotion]
+  A --> S3
+  S3 --> V[(episode-N.mp4, 1080x1920)]
+  V --> S4[4. Publishing]
+```
+
+## What makes it interesting
+
+- **Schema-constrained generation.** Everything the renderer must draw (hair,
+  outfit, location, shot, emotion, action) is a closed enum, so the model cannot
+  ask for something that cannot be rendered. Responses always parse.
+- **Self-repair loop.** `findStoryProblems` checks references the schema cannot
+  (speakers, locations, unique ids). If the first draft breaks one, Claude gets
+  one repair round with the exact list of problems.
+- **LLM for creativity, code for logic.** Episodes are cut in code at scene
+  boundaries (3 to 5 minutes each), first from a words-per-minute estimate, then
+  from the real audio durations.
+- **Free, local pipeline.** Kokoro text-to-speech with automatic voice casting,
+  procedural toon-shaded Three.js characters with expressions and lip sync from
+  the audio loudness envelope, and Remotion rendering to MP4 with subtitles.
+
+## Status
+
+| Step | State |
+|---|---|
+| 1. Script (Claude API) | Done |
+| 2. Voice (Kokoro) | Done, first full local run pending |
+| 3. Animation (Three.js + Remotion) | Mostly done: characters, faces, poses, shots, lip sync, MP4 render |
+| 4. Publishing | Planned |
+
+Details in [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Tech stack
+
+TypeScript · Next.js 16 · React 19 · Anthropic SDK (Claude, structured outputs) ·
+Zod · Kokoro TTS · Three.js · Remotion · Vitest
 
 ## Run it
 
