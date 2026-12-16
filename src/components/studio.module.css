@@ -535,3 +535,41 @@
   font-size: 0.9rem;
   cursor: pointer;
 }
+
+.renderRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.errorInline {
+  color: var(--danger);
+}
+
+.videos {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.videos li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.videos video {
+  width: 220px;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-frame);
+  background: #000;
+}
+
+.videos a {
+  color: var(--teal);
+  font-size: var(--step--1);
+}

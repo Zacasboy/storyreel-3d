@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Story, StoryFormat } from "@/lib/story/schema";
 import type { StorySummary } from "@/lib/story/store";
-import type { VoiceManifest } from "@/lib/voice/synthesize";
+import type { VoiceManifest } from "@/lib/voice/manifest";
 import { StoryView } from "./StoryView";
 import styles from "./studio.module.css";
 

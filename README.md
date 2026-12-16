@@ -21,6 +21,23 @@ explore the studio.
 
 Claude API key: create one at https://platform.claude.com (Settings → API keys).
 
+## Make a video
+
+1. Open a story and press **Record voices** (the first run downloads the
+   ~90 MB Kokoro model).
+2. Press **Render video**. Each episode lands in
+   `data/stories/<id>/renders/episode-N.mp4`.
+
+Or from the terminal:
+
+```bash
+npm run render -- <story-id>                 # all episodes, 1080x1920
+npm run render -- <story-id> --episode 2     # one episode
+npm run render -- <story-id> --scale 0.5     # quick 540x960 preview
+```
+
+Drop a `music.mp3` in the story folder to add quiet background music.
+
 ## Develop
 
 ```bash

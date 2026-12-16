@@ -46,6 +46,9 @@ breaks one, it gets one repair round with the list of problems.
 | GET | `/api/stories/:id/voice` | Voice manifest (clips, durations, mouth envelopes) or null |
 | POST | `/api/stories/:id/voice` | Voice every line with Kokoro; reuses unchanged clips; saves the cast and re-cuts episodes |
 | GET | `/api/stories/:id/voice/:file` | One WAV clip |
+| GET | `/api/stories/:id/render` | Render status (`renders/status.json`) and finished `episode-N.mp4` files |
+| POST | `/api/stories/:id/render` | Start `scripts/render.mjs` in the background for every episode (202; 409 if one is running) |
+| GET | `/api/stories/:id/render/:file` | An episode MP4 (range requests) or its poster JPG |
 
 Errors are `{ error: string }` with 400 (bad input), 404, 422 (Claude
 declined or broke the format), 429 (rate limited), 500 (missing API key),
@@ -57,6 +60,18 @@ declined or broke the format), 429 (rate limited), 500 (missing API key),
 Story ids are validated against `^[a-z0-9-]{8,64}$` before touching the
 disk, so a request cannot reach outside the data folder. Later steps add
 `voice/` and `renders/` next to it.
+
+## Video render
+
+`src/video/timeline.ts` turns a story, an episode number and the voice
+manifest into timed clips and subtitle chunks. `src/video/EpisodeVideo.tsx`
+is the Remotion composition: it keeps one WebGL renderer, builds each scene
+once with `composeScene`, and sets expression, mouth, blink and pose per
+frame. `scripts/render.mjs` bundles it with the story folder as `public/`,
+so the WAV clips and an optional `music.mp3` are static files, and writes
+`renders/episode-N.mp4` (H.264, AAC) and `episode-N.jpg`. Remotion downloads
+its own headless Chrome on the first render; `STORYREEL_BROWSER` points it at
+an installed one instead.
 
 ## Costs (December 2026 prices)
 

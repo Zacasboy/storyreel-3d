@@ -21,10 +21,16 @@
 - [x] Living-room style set with time-of-day lighting; palettes for the other location kinds
 - [x] Shots: close-up, medium, two-shot (render lab at `/lab?scene=s1`, 3D previews in the studio)
 - [ ] Dedicated props per location kind (kitchen counter, bed, studio desk, street houses)
-- [ ] Phone-screen shot rendered in 3D, over-shoulder shot
-- [ ] Idle motion (breathing, blinks), walk in/out
-- [ ] Remotion composition: 1080x1920, burned-in subtitles, render to MP4 per episode
+- [x] Phone-screen shot as a 2D overlay; [ ] over-shoulder shot
+- [x] Idle motion (breathing, head sway, blinks) and a slow camera push-in; [ ] walk in/out
+- [x] Lip sync from the voice loudness envelope (synthetic rhythm when there is no voice yet)
+- [x] Remotion composition: 1080x1920, burned-in subtitles in short chunks, "Part N" title, optional `music.mp3`
+- [x] Render to MP4 per episode (`npm run render -- <id>` or the Render video button), with a poster JPG
+- [ ] First full-size render timing on the owner's Mac
 
-## Step 4: Scheduling
-- [ ] Export MP4 + caption + hashtags per episode
-- [ ] Schedule through the Metricool connector (free plan has no API)
+## Step 4: Publishing (zero cost)
+- [ ] Short cuts (30 to 60 s, 60 to 90 s) from each episode
+- [ ] Thumbnail, caption and hashtags per platform
+- [ ] Publishing package for native scheduling (TikTok, YouTube Shorts, Instagram)
+- [ ] Some posts through the Metricool connector (free plan: 20 posts a month, no API)
+- [ ] Royalty-free music picker

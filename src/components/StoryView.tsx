@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { EMOTIONS, type Scene, type Story } from "@/lib/story/schema";
 import { estimateSceneSeconds, formatDuration } from "@/lib/story/episodes";
-import type { VoiceManifest } from "@/lib/voice/synthesize";
+import type { VoiceManifest } from "@/lib/voice/manifest";
 import { KOKORO_VOICES } from "@/lib/voice/voices";
+import { RenderPanel } from "./RenderPanel";
 import { portraitScene, SceneThumb } from "./SceneThumb";
 import styles from "./studio.module.css";
 
@@ -160,6 +161,8 @@ export function StoryView({ story, manifest, voicing, onGenerateVoices, onSave, 
           </ol>
         </section>
       ))}
+
+      <RenderPanel story={story} voiced={voicedLines === totalLines && totalLines > 0} />
 
       <section aria-labelledby="caption-title">
         <h3 id="caption-title" className={styles.sectionTitle}>

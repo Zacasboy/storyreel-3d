@@ -18,8 +18,10 @@ export interface CharacterRig {
   /** World-space height of the eyes, for framing shots. */
   eyeHeight: number;
   headCenter: THREE.Vector3;
-  setExpression(emotion: Emotion, mouthOpen?: number): void;
+  setExpression(emotion: Emotion, mouthOpen?: number, blink?: boolean): void;
   setPose(action: string): void;
+  /** Idle life at time `t` seconds: breathing, a slight head sway. Deterministic. */
+  animate(t: number): void;
   dispose(): void;
 }
 
@@ -198,14 +200,34 @@ export function buildCharacter(character: Character): CharacterRig {
 
   buildHair(character, head, headR, hair, track);
 
+  let faceKey = "";
+  const phase = [...character.id].reduce((h, ch) => h + ch.charCodeAt(0), 0) % 17;
+  const torsoBaseY = torso.position.y;
+  const headBaseY = head.position.y;
+
   const rig: CharacterRig = {
     root,
     eyeHeight: headY,
     headCenter: new THREE.Vector3(0, headY, 0),
-    setExpression(emotion, mouthOpen = 0) {
+    setExpression(emotion, mouthOpen = 0, blink = false) {
+      // Quantise the mouth so the face is only redrawn when it visibly changes.
+      const mouth = Math.round(mouthOpen * 8) / 8;
+      const key = `${emotion}|${mouth}|${blink}`;
+      if (key === faceKey) return;
+      faceKey = key;
       const base: Expression = EXPRESSIONS[emotion] ?? EXPRESSIONS.neutral;
-      drawFace(ctx, character, { ...base, mouthOpen: Math.max(base.mouthOpen, mouthOpen) });
+      const expression = { ...base, mouthOpen: Math.max(base.mouthOpen, mouth) };
+      if (blink && !base.happyEyes) expression.lid = 1;
+      drawFace(ctx, character, expression);
       faceTexture.needsUpdate = true;
+    },
+    animate(t) {
+      const breath = Math.sin((t + phase) * 2.1);
+      torso.scale.y = 1 + breath * 0.008;
+      torso.position.y = torsoBaseY + breath * 0.004;
+      head.position.y = headBaseY + breath * 0.012;
+      head.rotation.z = Math.sin((t + phase) * 0.7) * 0.025;
+      head.rotation.x = Math.sin((t + phase) * 0.45) * 0.02;
     },
     setPose(action) {
       const [left, right] = arms;

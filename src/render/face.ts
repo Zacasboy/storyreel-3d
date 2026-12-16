@@ -120,7 +120,15 @@ export function drawFace(
   for (const side of [-1, 1] as const) {
     const ex = cx + side * eyeDX;
 
-    if (expression.happyEyes) {
+    if (expression.lid >= 0.95 && !expression.happyEyes) {
+      // Closed eye (blink): a lash line where the eye would be.
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 0.04 * S;
+      ctx.beginPath();
+      ctx.moveTo(ex - eyeW, eyeY);
+      ctx.quadraticCurveTo(ex, eyeY + eyeH * 0.7, ex + eyeW, eyeY);
+      ctx.stroke();
+    } else if (expression.happyEyes) {
       ctx.strokeStyle = INK;
       ctx.lineWidth = 0.035 * S;
       ctx.beginPath();

@@ -3,36 +3,16 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { Story } from "@/lib/story/schema";
 import { encodeWav, ENVELOPE_FPS, loudnessEnvelope, trimSilence } from "./audio";
+import { GAP_AFTER_LINE, type LineAudio, type VoiceManifest } from "./manifest";
 import { assignVoices, type VoiceSetting } from "./voices";
+
+export { GAP_AFTER_LINE, type LineAudio, type VoiceManifest };
 
 /** Anything that turns text into mono samples. Kokoro in production, a stub in tests. */
 export interface SpeechEngine {
   name: string;
   synthesize(text: string, voice: VoiceSetting): Promise<{ samples: Float32Array; sampleRate: number }>;
 }
-
-export interface LineAudio {
-  scene_id: string;
-  line_index: number;
-  speaker_id: string;
-  text: string;
-  voice: string;
-  file: string; // relative to the story's voice/ folder
-  seconds: number;
-  /** Mouth opening per frame at `envelope_fps`. */
-  envelope: number[];
-  hash: string;
-}
-
-export interface VoiceManifest {
-  engine: string;
-  envelope_fps: number;
-  created_at: string;
-  lines: LineAudio[];
-}
-
-/** Pause inserted after each line when clips are laid end to end. */
-export const GAP_AFTER_LINE = 0.25;
 
 export function lineHash(text: string, voice: VoiceSetting, engine: string): string {
   return createHash("sha1").update(`${engine}|${voice.voice}|${voice.speed}|${text}`).digest("hex").slice(0, 12);

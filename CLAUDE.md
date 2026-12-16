@@ -12,6 +12,7 @@ See docs/ARCHITECTURE.md for the pipeline and docs/ROADMAP.md for what is built.
 - `npm run typecheck` — generate Next route types and run tsc
 - `npm run lint`
 - `node scripts/seed-sample.mjs` — add a sample story without an API key
+- `npm run render -- <id> [--episode N] [--scale 0.5]` — render episodes to MP4 (Remotion)
 
 ## Conventions
 - Code, comments and UI copy in English. The owner speaks Portuguese.
