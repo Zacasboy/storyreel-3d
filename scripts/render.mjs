@@ -19,18 +19,20 @@ import path from "node:path";
 import { parseArgs } from "node:util";
 
 const root = path.resolve(import.meta.dirname, "..");
-// Same settings as the studio (STORYREEL_BROWSER, STORYREEL_GL) when run from the terminal.
+// Same settings as the studio (SDF_BROWSER, SDF_GL) when run from the terminal.
 try {
   process.loadEnvFile(path.join(root, ".env.local"));
 } catch {}
+// STORYREEL_* names from before the rename still work.
+const env = (name) => process.env[`SDF_${name}`] ?? process.env[`STORYREEL_${name}`];
 const { values, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     episode: { type: "string" },
     concurrency: { type: "string" },
-    gl: { type: "string", default: process.env.STORYREEL_GL ?? "angle" },
+    gl: { type: "string", default: env("GL") ?? "angle" },
     scale: { type: "string", default: "1" },
-    browser: { type: "string", default: process.env.STORYREEL_BROWSER },
+    browser: { type: "string", default: env("BROWSER") },
   },
 });
 
@@ -40,7 +42,7 @@ if (!storyId || !/^[a-z0-9-]{8,64}$/.test(storyId)) {
   process.exit(1);
 }
 
-const dataDir = process.env.STORYREEL_DATA_DIR ?? path.join(root, "data");
+const dataDir = env("DATA_DIR") ?? path.join(root, "data");
 const storyDir = path.join(dataDir, "stories", storyId);
 const story = JSON.parse(await readFile(path.join(storyDir, "story.json"), "utf8"));
 const manifestFile = path.join(storyDir, "voice", "manifest.json");
@@ -71,7 +73,7 @@ process.on("uncaughtException", async (error) => {
   status.state = "failed";
   const message = String(error?.message ?? error);
   status.error = /Chrome Headless Shell|remotion\.media/i.test(message)
-    ? "Could not download the render browser. Check your internet connection, or set STORYREEL_BROWSER in .env.local to a Chrome or Chromium path."
+    ? "Could not download the render browser. Check your internet connection, or set SDF_BROWSER in .env.local to a Chrome or Chromium path."
     : message;
   await writeStatus();
   console.error(error);

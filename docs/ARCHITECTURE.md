@@ -1,6 +1,6 @@
 # Architecture
 
-StoryReel 3D is a single Next.js app that runs on the creator's own computer.
+S3V7N Digital Frames (SDF) is a single Next.js app that runs on the creator's own computer.
 One person uses it, so there is no auth, no database server and no queue:
 the API routes call external services directly and keep everything on disk.
 Rendering 3D video is CPU heavy, and running it locally keeps it free.
@@ -70,8 +70,54 @@ once with `composeScene`, and sets expression, mouth, blink and pose per
 frame. `scripts/render.mjs` bundles it with the story folder as `public/`,
 so the WAV clips and an optional `music.mp3` are static files, and writes
 `renders/episode-N.mp4` (H.264, AAC) and `episode-N.jpg`. Remotion downloads
-its own headless Chrome on the first render; `STORYREEL_BROWSER` points it at
+its own headless Chrome on the first render; `SDF_BROWSER` points it at
 an installed one instead.
+
+## Clips engine
+
+Turns an original video into vertical clips whose pictures follow the meaning of the speech.
+
+```mermaid
+flowchart LR
+  V[Original video] -->|POST /api/clips| P[(data/clips/&lt;id&gt;/<br/>source, project.json)]
+  P --> W[Whisper, local<br/>or SRT / VTT import]
+  W --> T[(transcript.json<br/>every word timed)]
+  P --> A[(analysis.json<br/>silences, camera cuts)]
+  T --> D[Director<br/>Claude, a chat, or basic rules]
+  A --> D
+  D --> C[(clips and beats<br/>in project.json)]
+  C --> L[Creativity level 0 to 5]
+  L --> R[Preview and render<br/>Remotion]
+  R --> M[(renders/ mp4, jpg,<br/>srt, vtt, report.json)]
+```
+
+- **Words are never rewritten.** The plan (`src/lib/clips/schema.ts`) refers to
+  transcript words by index. On-screen text can only come from the speech.
+- **Clips hold whole sentences.** `findPlanProblems` rejects a clip that starts
+  or ends mid-sentence or leaves the transcript; Claude gets one repair round.
+  `normalizeBeats` makes beats cover the clip with no gaps.
+- **Three ways to direct**, same format: Claude through the API; a prompt to
+  paste in any chat, whose JSON answer is pasted back (no API key); or
+  `basic.ts`, keyword rules that need no AI and do not understand meaning.
+- **Levels are a filter.** The plan is always written at full richness and
+  `applyLevel` decides how much is shown, per project, clip or beat.
+- **Pauses.** Silence measured in the audio is trimmed between words, unless the
+  beat has `hold_pause_after`. `buildClipTimeline` keeps sound, words and beats aligned.
+- **Motifs** (`src/clips/Motif.tsx`) are drawn in code and move on the frames
+  where stressed words are spoken: three "overs", three misses.
+- **Scores** use the weights in `plan.ts`. They are editorial opinion.
+- **The original is only read.** Rendering copies the needed seconds to `work/`
+  and deletes them afterwards. FFmpeg comes with Remotion; nothing to install.
+
+| Method | Path | Does |
+| --- | --- | --- |
+| GET, POST | `/api/clips` | List projects; upload a video as the raw body, with `?name=` |
+| GET, PATCH, DELETE | `/api/clips/:id` | Project, transcript and signals; edit settings and beats; delete |
+| GET | `/api/clips/:id/source` | The original video (range requests) |
+| GET, POST, PUT | `/api/clips/:id/transcript` | Download as SRT or VTT; transcribe with Whisper; import SRT, VTT or JSON |
+| GET, POST | `/api/clips/:id/plan` | The prompt to paste in a chat; plan with `claude`, `pasted` or `basic` |
+| GET, POST | `/api/clips/:id/render` | Status, files and reports; render one clip |
+| GET | `/api/clips/:id/render/:file` | MP4, JPG, SRT, VTT or report |
 
 ## Costs (December 2026 prices)
 
