@@ -31,7 +31,9 @@
 ## Clips (v0.2)
 - [x] Add a video or audio file; metadata, silences and camera cuts
 - [x] Transcribe locally with Whisper, or import SRT, VTT or JSON
-- [ ] First real Whisper run (Hugging Face was blocked in the cloud session that built it)
+- [x] First real Whisper run: 21 s of English speech in 5 s on a cloud machine with the base model; it dropped one repeated "over" and heard "failure" for "failures"
+- [ ] Whisper on the owner's Mac, and in Portuguese
+- [ ] Correct misheard words in the studio (today: download the SRT, fix it, import it)
 - [x] Director: choose, score and storyboard clips with Claude, a chat, or basic rules
 - [ ] First real run of the director through the API (needs the owner's key)
 - [x] Creativity levels 0 to 5, per project, clip or moment

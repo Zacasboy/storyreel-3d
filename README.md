@@ -52,7 +52,7 @@ flowchart LR
 | 2. Voice (Kokoro) | Done, first full local run pending |
 | 3. Animation (Three.js + Remotion) | Mostly done: characters, faces, poses, shots, lip sync, MP4 render |
 | 4. Publishing | Planned |
-| Clips (Whisper + Claude + Remotion) | First version; Whisper and the Claude director still need a first real run |
+| Clips (Whisper + Claude + Remotion) | First version; the Claude director still needs a first real run |
 
 Details in [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 

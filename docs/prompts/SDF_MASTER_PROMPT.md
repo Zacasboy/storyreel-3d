@@ -66,6 +66,8 @@ If something is not possible on this machine, say so and leave a clear fallback.
 
 Do one at a time, in this order unless asked otherwise.
 
+**0. Correct the transcript.** Let the creator fix misheard words in the studio without moving their times. Splitting or joining words must keep existing clips pointing at the right words. *Done when* a wrong word is fixed in one click and preview, render and subtitles all show it.
+
 **1. Own images and B-roll.** Let the creator add images and short videos to a project, with source and licence, and attach one to a beat. Suggest where using `asset_wish`. *Done when* a beat shows an added photo in preview and render, and the report lists every asset with its licence, flagging unknown ones.
 
 **2. Speaker cut-out.** Separate the speaker from the background with a small local model, cached per clip, for a new footage mode `cutout` over a paper page or accent disc. *Done when* a 30 second clip is processed on the target Mac in a time you measured and reported, and `circle` is used when the model is missing.
@@ -86,4 +88,4 @@ A Python rewrite, Blender or OpenToonz, ComfyUI, paid video generators, a databa
 
 ---
 
-Start with milestone 1.
+Start with milestone 0.
