@@ -4,6 +4,7 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { encodeWav } from "@/lib/voice/audio";
 import { analyse, findShots, MediaError, parseSilences, probe, speechSamples } from "../media";
+import { speechWindows } from "../whisper";
 
 let dir: string;
 let wav: string;
@@ -52,5 +53,20 @@ describe("media", () => {
     const frame = (v: number) => Buffer.alloc(4, v);
     expect(findShots(Buffer.concat([10, 10, 11, 10, 200, 200, 201, 200].map(frame)), 2, 2, 4)).toEqual([1]);
     expect(findShots(Buffer.concat([0, 25, 50, 75, 100, 125, 150].map(frame)), 2, 2, 4)).toEqual([]);
+  });
+
+  it("cuts long speech at quiet moments, with nothing lost or repeated", () => {
+    const rate = 16000;
+    const samples = new Float32Array(rate * 70).fill(0.3);
+    samples.fill(0, rate * 22, rate * 22.4);
+    const windows = speechWindows(samples);
+    expect(windows[0].end / rate).toBeCloseTo(22.2, 0);
+    expect(windows[0].start).toBe(0);
+    expect(windows.at(-1)!.end).toBe(samples.length);
+    windows.forEach((w, i) => {
+      expect((w.end - w.start) / rate).toBeLessThanOrEqual(28);
+      if (i) expect(w.start).toBe(windows[i - 1].end);
+    });
+    expect(speechWindows(new Float32Array(rate * 5))).toEqual([{ start: 0, end: rate * 5 }]);
   });
 });

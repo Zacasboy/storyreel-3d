@@ -101,6 +101,7 @@ flowchart LR
   `basic.ts`, keyword rules that need no AI and do not understand meaning.
 - **Levels are a filter.** The plan is always written at full richness and
   `applyLevel` decides how much is shown, per project, clip or beat.
+- **Long speech** is cut at quiet moments in windows of up to 28 s before Whisper hears it (`speechWindows`). The library's own overlapping windows lost repeated phrases.
 - **Pauses.** Silence measured in the audio is trimmed between words, unless the
   beat has `hold_pause_after`. `buildClipTimeline` keeps sound, words and beats aligned.
 - **Motifs** (`src/clips/Motif.tsx`) are drawn in code and move on the frames
