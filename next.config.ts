@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Native ONNX runtime for local text-to-speech: load from node_modules, don't bundle.
-  serverExternalPackages: ["kokoro-js", "@huggingface/transformers", "onnxruntime-node"],
+  // Remotion's renderer carries the FFmpeg binary the clips engine uses.
+  serverExternalPackages: ["@remotion/renderer", "kokoro-js", "@huggingface/transformers", "onnxruntime-node"],
 };
 
 export default nextConfig;

@@ -28,8 +28,26 @@
 - [x] Render to MP4 per episode (`npm run render -- <id>` or the Render video button), with a poster JPG
 - [ ] First full-size render timing on the owner's Mac
 
+## Clips (v0.2)
+- [x] Add a video or audio file; metadata, silences and camera cuts
+- [x] Transcribe locally with Whisper, or import SRT, VTT or JSON
+- [x] First real Whisper run: 21 s of English speech in 5 s on a cloud machine with the base model; it dropped one repeated "over" and heard "failure" for "failures"
+- [ ] Whisper on the owner's Mac, and in Portuguese
+- [ ] Correct misheard words in the studio (today: download the SRT, fix it, import it)
+- [x] Director: choose, score and storyboard clips with Claude, a chat, or basic rules
+- [ ] First real run of the director through the API (needs the owner's key)
+- [x] Creativity levels 0 to 5, per project, clip or moment
+- [x] 17 illustrated ideas, four looks, animated typography, subtitles
+- [x] Live preview, storyboard editing, MP4 render, SRT and VTT, quality report
+- [ ] Own photos and B-roll in a beat (`asset_wish` already says what is missing)
+- [ ] Cut the speaker out of the background, as in the reference video
+- [ ] Follow the face when a horizontal video is cropped
+- [ ] SDF's 3D characters inside clips
+- [ ] Learn a look from a reference image or video
+- [ ] OpenTimelineIO export
+
 ## Step 4: Publishing (zero cost)
-- [ ] Short cuts (30 to 60 s, 60 to 90 s) from each episode
+- [ ] Short cuts (30 to 60 s, 60 to 90 s) from each episode (the clips engine can take a rendered episode)
 - [ ] Thumbnail, caption and hashtags per platform
 - [ ] Publishing package for native scheduling (TikTok, YouTube Shorts, Instagram)
 - [ ] Some posts through the Metricool connector (free plan: 20 posts a month, no API)

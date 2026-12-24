@@ -1,5 +1,5 @@
 import { z } from "zod";
-import Anthropic, { CredentialsError } from "@anthropic-ai/sdk";
+import { claudeErrorResponse } from "@/lib/claude-errors";
 import { generateStory, StoryGenerationError } from "@/lib/story/generate";
 import { splitIntoEpisodes } from "@/lib/story/episodes";
 import { StoryFormatSchema, type Story } from "@/lib/story/schema";
@@ -44,18 +44,8 @@ export async function POST(request: Request) {
     if (error instanceof StoryGenerationError) {
       return Response.json({ error: error.message }, { status: 422 });
     }
-    if (error instanceof CredentialsError || error instanceof Anthropic.AuthenticationError) {
-      return Response.json(
-        { error: "The Claude API key is missing or invalid. Set ANTHROPIC_API_KEY in .env.local, or run `ant auth login`." },
-        { status: 500 },
-      );
-    }
-    if (error instanceof Anthropic.RateLimitError) {
-      return Response.json({ error: "Claude is rate limited right now. Wait a minute and try again." }, { status: 429 });
-    }
-    if (error instanceof Anthropic.APIError) {
-      return Response.json({ error: `Claude API error: ${error.message}` }, { status: 502 });
-    }
+    const response = claudeErrorResponse(error);
+    if (response) return response;
     throw error;
   }
 }
