@@ -48,7 +48,7 @@ export async function POST(_request: Request, ctx: RouteContext<"/api/stories/[i
     cwd: process.cwd(),
     detached: true,
     stdio: ["ignore", log.fd, log.fd],
-    env: { ...process.env, STORYREEL_DATA_DIR: DATA_DIR },
+    env: { ...process.env, SDF_DATA_DIR: DATA_DIR },
   });
   child.unref();
   await log.close();

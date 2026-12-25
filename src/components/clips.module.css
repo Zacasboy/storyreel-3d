@@ -1,0 +1,407 @@
+.drop {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 18px;
+  border: 2px dashed var(--sunset);
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.drop:hover {
+  background: var(--wall-high);
+}
+
+.drop[data-busy] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* File inputs stay reachable by keyboard; the label shows the focus. */
+.drop input,
+.fileButton input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.drop:focus-within,
+.fileButton:focus-within {
+  outline: 3px solid var(--sunset);
+  outline-offset: 2px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  max-width: 940px;
+}
+
+.fields label,
+.controls label,
+.framing label,
+.paste label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.fields input,
+.fields select,
+.controls select,
+.inline select,
+.paste textarea {
+  width: 100%;
+  background: var(--wall);
+  color: var(--paper);
+  border: 1px solid var(--wall-high);
+  border-radius: var(--radius-control);
+  padding: 9px 11px;
+  font-size: var(--step-0);
+}
+
+.levels,
+.swatches {
+  border: 0;
+  padding: 0;
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.levels legend,
+.swatches legend {
+  margin-bottom: 8px;
+}
+
+.levels label {
+  position: relative;
+  cursor: pointer;
+}
+
+.levels input {
+  position: absolute;
+  opacity: 0;
+}
+
+.levels span {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  background: var(--wall);
+  color: var(--muted);
+}
+
+.levels b {
+  color: var(--paper);
+  margin-right: 4px;
+}
+
+.levels input:checked + span {
+  background: var(--sunset);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.levels input:checked + span b {
+  color: var(--ink);
+}
+
+.levels input:focus-visible + span {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.levels p {
+  flex-basis: 100%;
+}
+
+.swatches {
+  gap: 8px 22px;
+  margin-bottom: 14px;
+}
+
+.swatches label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.swatches input,
+.inline input[type="checkbox"] {
+  accent-color: var(--sunset);
+}
+
+.swatch {
+  display: flex;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.swatch i {
+  width: 16px;
+  height: 22px;
+}
+
+.fileButton {
+  position: relative;
+  border: 1px solid var(--wall-high);
+  border-radius: var(--radius-control);
+  padding: 10px 14px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.fileButton:hover {
+  color: var(--paper);
+  border-color: var(--muted);
+}
+
+.link,
+.result a {
+  color: var(--teal);
+}
+
+.note {
+  color: var(--muted);
+  font-size: var(--step--1);
+  margin-top: 10px;
+}
+
+.transcript {
+  margin-top: 14px;
+  max-width: 72ch;
+}
+
+.transcript summary,
+.beats summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.transcript p {
+  margin-top: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.paste {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 640px;
+}
+
+.paste label {
+  width: 100%;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--wall);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.card:hover {
+  background: var(--wall-high);
+}
+
+.card[aria-pressed="true"] {
+  border-color: var(--sunset);
+}
+
+.card small {
+  display: block;
+  color: var(--muted);
+}
+
+.score {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: var(--step-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.editor {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+
+.stage {
+  position: sticky;
+  top: 24px;
+}
+
+.framing {
+  border: 0;
+  padding: 0;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.framing input[type="range"] {
+  width: 100%;
+  accent-color: var(--sunset);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.details .inline,
+.framing .inline {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.inline select {
+  width: auto;
+}
+
+.warnings {
+  list-style: none;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--sunset) 16%, transparent);
+  max-width: 70ch;
+}
+
+.warnings li + li {
+  margin-top: 6px;
+}
+
+.beats {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.beats li {
+  padding: 14px 0;
+  border-top: 1px solid var(--wall-high);
+}
+
+.beatText {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-size: var(--step-1);
+}
+
+.beatText small {
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.beatText:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.beatText [data-weight] {
+  font-weight: 700;
+}
+
+.beatText [data-weight="hero"],
+.beatText [data-weight="accent"] {
+  color: var(--sunset);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.render {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.result {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.result video {
+  width: 180px;
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  background: #000;
+}
+
+.result > div {
+  flex: 1;
+  min-width: 220px;
+  font-size: var(--step--1);
+}
+
+.result a {
+  margin-right: 16px;
+}
+
+.result ul {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+@media (max-width: 1080px) {
+  .editor {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    position: static;
+    max-width: 340px;
+  }
+}

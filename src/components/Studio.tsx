@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Story, StoryFormat } from "@/lib/story/schema";
 import type { StorySummary } from "@/lib/story/store";
 import type { VoiceManifest } from "@/lib/voice/manifest";
+import { Brand } from "./Brand";
 import { StoryView } from "./StoryView";
 import styles from "./studio.module.css";
 
@@ -115,7 +116,7 @@ export function Studio() {
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
-        <h1 className={styles.brand}>StoryReel 3D</h1>
+        <Brand current="stories" />
 
         <form className={styles.newStory} onSubmit={writeStory}>
           <label htmlFor="prompt" className={styles.fieldLabel}>

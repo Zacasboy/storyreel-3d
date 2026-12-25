@@ -19,6 +19,44 @@
   font-weight: 800;
 }
 
+.brand small {
+  display: block;
+  font-family: var(--font-body), sans-serif;
+  font-size: var(--step--1);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.studios {
+  display: flex;
+  gap: 4px;
+  margin-top: 18px;
+  padding: 4px;
+  background: var(--ink);
+  border-radius: var(--radius-control);
+}
+
+.studios a {
+  flex: 1;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.studios a:hover {
+  color: var(--paper);
+}
+
+.studios a[aria-current="page"] {
+  background: var(--wall-high);
+  color: var(--paper);
+}
+
 .newStory {
   display: flex;
   flex-direction: column;

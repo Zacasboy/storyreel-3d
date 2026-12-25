@@ -6,8 +6,8 @@ const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["lat
 const body = Atkinson_Hyperlegible_Next({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "StoryReel 3D",
-  description: "Write, voice, animate and schedule 3D story reels.",
+  title: { default: "S3V7N Digital Frames", template: "%s · SDF" },
+  description: "Animated stories and creative clips for social media, made on your own computer.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

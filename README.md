@@ -1,8 +1,12 @@
-# StoryReel 3D
+# S3V7N Digital Frames (SDF)
 
-Turn a one-line story idea into 3D animated vertical reels for social media:
-**script → voice → animation → publishing**, running entirely on a laptop at zero
-cost per video.
+A video studio that runs entirely on a laptop, with two ways in:
+
+- **Stories:** a one-line idea becomes 3D animated vertical reels
+  (script → voice → animation → publishing).
+- **Clips:** an original video becomes short creative edits. SDF finds the
+  moments that stand on their own and draws pictures that say the same thing as
+  the words, without changing a single one.
 
 An LLM application built around **structured outputs**: Claude writes the story
 as JSON that always matches a Zod schema, a validator catches what the schema
@@ -35,6 +39,11 @@ flowchart LR
   procedural toon-shaded Three.js characters with expressions and lip sync from
   the audio loudness envelope, and Remotion rendering to MP4 with subtitles.
 
+- **An editor that reads for meaning.** For clips, Claude plans each beat from
+  the transcript: "he lost hundreds of games" turns the lights out, three
+  "overs" are three missed shots. On-screen text is only ever a pointer to
+  spoken words, so the model cannot misquote the speaker.
+
 ## Status
 
 | Step | State |
@@ -43,6 +52,7 @@ flowchart LR
 | 2. Voice (Kokoro) | Done, first full local run pending |
 | 3. Animation (Three.js + Remotion) | Mostly done: characters, faces, poses, shots, lip sync, MP4 render |
 | 4. Publishing | Planned |
+| Clips (Whisper + Claude + Remotion) | First version; the Claude director still needs a first real run |
 
 Details in [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -66,6 +76,25 @@ explore the studio.
 
 Claude API key: create one at https://platform.claude.com (Settings → API keys).
 
+## Open it like an app (Mac)
+
+```bash
+npm run mac-app
+```
+
+This creates **S3V7N Digital Frames** in `~/Applications`. Open it from
+Launchpad or drag it to the Dock: it starts the studio and opens it in your
+browser, and quitting the app (Cmd+Q or the Dock) stops it. Clicking the Dock
+icon opens the studio again.
+
+Each launch installs packages and rebuilds only when something changed, so
+after a `git pull` the next launch takes a few minutes and later ones open in
+seconds. A loading page shows what it is doing. The log is in
+`~/Library/Logs/S3V7N Digital Frames.log`. Run `npm run mac-app` again if you
+move the project folder.
+
+On other systems, `npm run app` does the same from a terminal.
+
 ## Make a video
 
 1. Open a story and press **Record voices** (the first run downloads the
@@ -82,6 +111,20 @@ npm run render -- <story-id> --scale 0.5     # quick 540x960 preview
 ```
 
 Drop a `music.mp3` in the story folder to add quiet background music.
+
+## Make clips from a video
+
+1. Open **Clips** and add a video. Pick the spoken language and clip length.
+2. Press **Transcribe** (the first run downloads the Whisper model), or import an SRT or VTT file.
+3. Press **Direct with Claude**. Without an API key, use **Use a chat instead** or **Basic rules**.
+4. Watch the preview, change any picture, then **Render video**.
+
+```bash
+npm run render:clip -- <project-id> --all              # every clip
+npm run render:clip -- <project-id> --level 5 --scale 0.5
+```
+
+Only publish videos you have the right to reuse. Editing does not grant that right.
 
 ## Develop
 

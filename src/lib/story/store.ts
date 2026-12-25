@@ -8,7 +8,8 @@ import { StorySchema, type Story } from "./schema";
  * Later steps write next to it (voice/, renders/), so one folder holds
  * everything about one story. The folder is git-ignored.
  */
-export const DATA_DIR = process.env.STORYREEL_DATA_DIR ?? path.join(process.cwd(), "data");
+export const DATA_DIR =
+  process.env.SDF_DATA_DIR ?? process.env.STORYREEL_DATA_DIR ?? path.join(process.cwd(), "data");
 const STORIES_DIR = path.join(DATA_DIR, "stories");
 
 const ID_PATTERN = /^[a-z0-9-]{8,64}$/;
