@@ -10,7 +10,9 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "render": "node scripts/render.mjs",
-    "render:clip": "node scripts/render-clip.mjs"
+    "render:clip": "node scripts/render-clip.mjs",
+    "app": "node scripts/start.mjs",
+    "mac-app": "node scripts/mac/make-app.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

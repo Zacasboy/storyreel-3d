@@ -10,6 +10,7 @@ See docs/ARCHITECTURE.md for the pipeline and docs/ROADMAP.md for what is built.
 
 ## Commands
 - `npm run dev` — run the studio on http://localhost:3000
+- `npm run app` — production launcher (install/build if needed, start, open browser); `npm run mac-app` wraps it in a Mac app
 - `npm test` — unit tests (vitest)
 - `npm run typecheck` — generate Next route types and run tsc
 - `npm run lint`

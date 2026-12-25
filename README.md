@@ -76,6 +76,25 @@ explore the studio.
 
 Claude API key: create one at https://platform.claude.com (Settings → API keys).
 
+## Open it like an app (Mac)
+
+```bash
+npm run mac-app
+```
+
+This creates **S3V7N Digital Frames** in `~/Applications`. Open it from
+Launchpad or drag it to the Dock: it starts the studio and opens it in your
+browser, and quitting the app (Cmd+Q or the Dock) stops it. Clicking the Dock
+icon opens the studio again.
+
+Each launch installs packages and rebuilds only when something changed, so
+after a `git pull` the next launch takes a few minutes and later ones open in
+seconds. A loading page shows what it is doing. The log is in
+`~/Library/Logs/S3V7N Digital Frames.log`. Run `npm run mac-app` again if you
+move the project folder.
+
+On other systems, `npm run app` does the same from a terminal.
+
 ## Make a video
 
 1. Open a story and press **Record voices** (the first run downloads the

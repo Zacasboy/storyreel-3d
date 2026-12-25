@@ -52,3 +52,8 @@
 - [ ] Publishing package for native scheduling (TikTok, YouTube Shorts, Instagram)
 - [ ] Some posts through the Metricool connector (free plan: 20 posts a month, no API)
 - [ ] Royalty-free music picker
+
+## Desktop
+- [x] Production launcher (`npm run app`): installs and rebuilds only when needed, loading page, opens the browser
+- [x] Mac app with icon (`npm run mac-app`): double click to start, Quit to stop
+- [ ] First run on the owner's Mac
