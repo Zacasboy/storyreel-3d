@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1030" width="640" height="1030" role="img" aria-labelledby="t d" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"><title id="t">StoryReel 3D architecture</title><desc id="d">A story idea goes to Claude, which returns structured output. A reference check allows one repair round. The result is story.json, read by the voice, timeline and 3D scene code. The timeline also uses the voice clips. Remotion renders the MP4. Publishing is planned.</desc><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9BA5B0" stroke-width="1.6"/></marker></defs><rect x=".5" y=".5" width="639" height="1029" rx="14" fill="#0D1117" stroke="#30363D"/>
+<rect x="30" y="30" width="250" height="96" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+<text x="155.0" y="71.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Story idea</text>
+<text x="155.0" y="102.5" text-anchor="middle" font-size="20" fill="#9BA5B0">one prompt</text>
+<rect x="360" y="30" width="250" height="96" rx="10" fill="#161B22" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="485.0" y="71.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Claude API</text>
+<text x="485.0" y="102.5" text-anchor="middle" font-size="20" fill="#9BA5B0">structured output</text>
+<path d="M280 78 L356 78" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<rect x="360" y="196" width="250" height="96" rx="10" fill="#161B22" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="485.0" y="237.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Reference check</text>
+<text x="485.0" y="268.5" text-anchor="middle" font-size="20" fill="#9BA5B0">speakers, places, ids</text>
+<path d="M400 126 L400 192" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<path d="M440 196 L440 130" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)" stroke-dasharray="7 6"/>
+<text x="454" y="168" text-anchor="start" font-size="20" font-weight="400" fill="#9BA5B0">one repair round</text>
+<path d="M485 292 L485 358" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<rect x="30" y="362" width="580" height="92" rx="10" fill="#161B22" stroke="#8B5CF6" stroke-width="1.5"/>
+<text x="320.0" y="401.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">story.json</text>
+<text x="320.0" y="432.5" text-anchor="middle" font-size="20" fill="#9BA5B0">the typed contract every later step reads</text>
+<rect x="30" y="524" width="166" height="160" rx="10" fill="#161B22" stroke="#58A6FF" stroke-width="1.5"/>
+<text x="113.0" y="568.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Voice</text>
+<text x="113.0" y="599.5" text-anchor="middle" font-size="20" fill="#9BA5B0">Kokoro, local</text>
+<text x="113.0" y="627.5" text-anchor="middle" font-size="20" fill="#9BA5B0">WAV per line</text>
+<text x="113.0" y="655.5" text-anchor="middle" font-size="20" fill="#9BA5B0">loudness data</text>
+<path d="M113 454 L113 520" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<path d="M113 684 L113 750" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<rect x="237" y="524" width="166" height="160" rx="10" fill="#161B22" stroke="#58A6FF" stroke-width="1.5"/>
+<text x="320.0" y="568.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Timeline</text>
+<text x="320.0" y="599.5" text-anchor="middle" font-size="20" fill="#9BA5B0">scene timing</text>
+<text x="320.0" y="627.5" text-anchor="middle" font-size="20" fill="#9BA5B0">subtitles</text>
+<text x="320.0" y="655.5" text-anchor="middle" font-size="20" fill="#9BA5B0">lip sync</text>
+<path d="M320 454 L320 520" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<path d="M320 684 L320 750" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<rect x="444" y="524" width="166" height="160" rx="10" fill="#161B22" stroke="#58A6FF" stroke-width="1.5"/>
+<text x="527.0" y="568.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">3D scenes</text>
+<text x="527.0" y="599.5" text-anchor="middle" font-size="20" fill="#9BA5B0">Three.js</text>
+<text x="527.0" y="627.5" text-anchor="middle" font-size="20" fill="#9BA5B0">faces, poses</text>
+<text x="527.0" y="655.5" text-anchor="middle" font-size="20" fill="#9BA5B0">sets, camera</text>
+<path d="M527 454 L527 520" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<path d="M527 684 L527 750" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<path d="M196 604 L233 604" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<rect x="30" y="754" width="580" height="92" rx="10" fill="#161B22" stroke="#58A6FF" stroke-width="1.5"/>
+<text x="320.0" y="793.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Remotion render</text>
+<text x="320.0" y="824.5" text-anchor="middle" font-size="20" fill="#9BA5B0">React composition, frame by frame</text>
+<path d="M200 846 L200 912" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)"/>
+<rect x="30" y="916" width="340" height="84" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+<text x="200.0" y="951.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">MP4 episode</text>
+<text x="200.0" y="982.5" text-anchor="middle" font-size="20" fill="#9BA5B0">1080 × 1920, H.264 + AAC</text>
+<rect x="440" y="916" width="170" height="84" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="525.0" y="951.5" text-anchor="middle" font-size="24" font-weight="600" fill="#E6EDF3">Publishing</text>
+<text x="525.0" y="982.5" text-anchor="middle" font-size="20" fill="#9BA5B0">planned</text>
+<path d="M370 958 L436 958" fill="none" stroke="#9BA5B0" stroke-width="2" marker-end="url(#m)" stroke-dasharray="7 6"/>
+</svg>
