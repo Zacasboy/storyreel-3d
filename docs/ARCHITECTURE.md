@@ -3,27 +3,28 @@
 StoryReel 3D is a single Next.js app that runs on the creator's own computer.
 One person uses it, so there is no auth, no database server and no queue:
 the API routes call external services directly and keep everything on disk.
-Rendering 3D video is CPU heavy, and running it locally keeps it free.
+Rendering 3D video is CPU heavy, and running it locally avoids a fee per video.
 
 ```mermaid
 flowchart LR
   UI[Studio UI<br/>Next.js page] -->|POST /api/stories| S1[1. Script<br/>Claude API]
   S1 --> JSON[(data/stories/&lt;id&gt;/story.json)]
-  JSON --> S2[2. Voice<br/>ElevenLabs or Kokoro]
-  S2 --> AUDIO[(voice/*.mp3 + timings.json)]
+  JSON --> S2[2. Voice<br/>Kokoro, local]
+  S2 --> AUDIO[(voice/*.wav + manifest.json)]
   JSON --> S3[3. Animation<br/>Remotion + Three.js]
   AUDIO --> S3
   S3 --> MP4[(renders/episode-N.mp4)]
-  MP4 --> S4[4. Scheduling<br/>Metricool]
+  MP4 --> S4[4. Publishing<br/>planned]
 ```
 
 ## The story JSON is the contract
 
 `src/lib/story/schema.ts` defines it with Zod. Claude fills it through
-structured outputs, so the response always parses. Anything the renderer has
-to turn into an asset (hair style, outfit, location kind, shot, emotion,
-action) is a closed enum, so the model cannot ask for something that cannot
-be drawn. Free text is used only for names, dialogue and casting notes.
+structured outputs; refusals, truncated answers and unparsed output are handled
+as errors. Anything the renderer has to turn into an asset (hair style, outfit,
+location kind, shot, emotion, action) is a closed enum, so the model can only
+choose from known values. A few of those values still fall back to a simpler
+visual (see the status table in the README). Free text is used only for names, dialogue and casting notes.
 
 Claude writes scenes; episodes are cut afterwards in code
 (`src/lib/story/episodes.ts`), only at scene boundaries, targeting 3 to 5
@@ -83,4 +84,4 @@ an installed one instead.
   Hugging Face on first use. ElevenLabs' free plan forbids commercial use,
   so it is not used.
 - Animation: Remotion is free for individuals and companies of up to 3 people.
-- Scheduling: Metricool free plan, 20 posts per month, no API.
+- Publishing: planned, no cost estimate yet.

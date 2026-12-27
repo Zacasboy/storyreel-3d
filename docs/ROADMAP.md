@@ -12,7 +12,8 @@
 - [x] Unchanged lines are reused, so editing one line re-voices only that line
 - [x] Episodes re-cut with real durations
 - [x] Play a scene or a single line in the studio
-- [ ] First real run on the owner's Mac (the cloud session cannot reach Hugging Face to download the model)
+- [x] First real run with the Kokoro model (sample story, Linux, 2026-12-27)
+- [ ] Same run on macOS
 
 ## Step 3: Animation
 - [x] Procedural cartoon character in Three.js built from the character JSON (outlined, toon-shaded) — `src/render/`
@@ -26,11 +27,12 @@
 - [x] Lip sync from the voice loudness envelope (synthetic rhythm when there is no voice yet)
 - [x] Remotion composition: 1080x1920, burned-in subtitles in short chunks, "Part N" title, optional `music.mp3`
 - [x] Render to MP4 per episode (`npm run render -- <id>` or the Render video button), with a poster JPG
-- [ ] First full-size render timing on the owner's Mac
+- [x] Sample episode rendered end to end with voices at 540x960 (Linux, 2026-12-27)
+- [ ] Full-size render timing on macOS
 
 ## Step 4: Publishing (zero cost)
 - [ ] Short cuts (30 to 60 s, 60 to 90 s) from each episode
 - [ ] Thumbnail, caption and hashtags per platform
 - [ ] Publishing package for native scheduling (TikTok, YouTube Shorts, Instagram)
-- [ ] Some posts through the Metricool connector (free plan: 20 posts a month, no API)
+- [ ] Optional scheduling through a Metricool connector
 - [ ] Royalty-free music picker
