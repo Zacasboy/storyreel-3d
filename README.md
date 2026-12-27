@@ -1,4 +1,5 @@
 # StoryReel 3D
+<img width="1280" height="640" alt="storyreel-3d-readme-banner-1280x640" src="https://github.com/user-attachments/assets/fa6724d6-8750-4fe0-ab5e-51bf860e4e7b" />
 
 Turn a one-line story idea into 3D animated vertical reels for social media:
 **script → voice → animation → publishing**, running entirely on a laptop at zero
